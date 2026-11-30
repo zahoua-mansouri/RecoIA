@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Deep Learning",
+    "description": "Découvrir les réseaux de neurones profonds",
+    "category": "Intelligence Artificielle",
+    "level": "Avancé",
+    "skills": "Python, TensorFlow, Keras",
+    "durationHours": 50,
+    "format": "En ligne",
+    "price": 20000
+  },
+  {
+    "title": "Développement Java",
+    "description": "Maîtriser Java et la programmation orientée objet",
+    "category": "Programmation",
+    "level": "Intermédiaire",
+    "skills": "Java, POO, Spring",
+    "durationHours": 35,
+    "format": "Présentiel",
+    "price": 12000
+  }
+]

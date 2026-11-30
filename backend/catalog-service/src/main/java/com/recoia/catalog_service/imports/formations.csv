@@ -1,0 +1,4 @@
+title,description,category,level,skills,durationHours,format,price,imageUrl,videoUrl,registrationUrl
+Python pour débutants,Apprendre les bases de Python,Programmation,Débutant,Python;Algorithmique,20,En ligne,0,,,
+Machine Learning,Introduction au Machine Learning,Intelligence Artificielle,Intermédiaire,Python;Scikit-learn,40,Présentiel,15000,,,
+Développement Web,Créer des applications web,Développement,Débutant,HTML;CSS;JavaScript,30,Hybride,5000,,,

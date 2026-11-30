@@ -1,0 +1,20 @@
+type Formation {
+    id: ID
+    title: String
+    description: String
+    category: String
+    level: String
+    skills: String
+    durationHours: Int
+    format: String
+    price: Float
+    imageUrl: String
+    videoUrl: String
+    registrationUrl: String
+}
+
+type Query {
+    formations: [Formation]
+    formationById(id: ID!): Formation
+    formationsByCategory(category: String!): [Formation]
+}
