@@ -10,16 +10,16 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.recoia.recommendation_service.dto.RecommendationRequest;
 import com.recoia.recommendation_service.dto.RecommendationResponse;
-import com.recoia.recommendation_service.service.RecommendationService;
+import com.recoia.recommendation_service.service.RecommendationHistoryRepository;
 
 @RestController
 @RequestMapping("/api/recommendations")
 public class RecommendationController {
 
-    private final RecommendationService recommendationService;
+    private final RecommendationHistoryRepository recommendationService;
 
     public RecommendationController(
-            RecommendationService recommendationService) {
+            RecommendationHistoryRepository recommendationService) {
         this.recommendationService = recommendationService;
     }
 

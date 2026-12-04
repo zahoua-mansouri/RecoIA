@@ -29,4 +29,8 @@ export class FeedbackService {
       `${this.apiUrl}/student/${studentId}`
     );
   }
+
+  getAllFeedbacks(): Observable<Feedback[]> {
+    return this.http.get<Feedback[]>(this.apiUrl);
+  }
 }

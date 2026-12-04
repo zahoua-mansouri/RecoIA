@@ -28,4 +28,8 @@ export class InteractionService {
   supprimerFavori(interactionId: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${interactionId}`);
   }
+
+  getAllInteractions(): Observable<any[]> {
+    return this.http.get<any[]>(this.apiUrl);
+  }
 }

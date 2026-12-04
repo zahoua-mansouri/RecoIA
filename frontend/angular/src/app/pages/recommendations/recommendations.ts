@@ -1,9 +1,12 @@
+
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { FeedbackService } from '../../services/feedback';
 
+import { FeedbackService } from '../../services/feedback';
 import { Auth } from '../../services/auth';
+import { NotificationService } from '../../shared/notification';
+
 import {
   RecommendationService,
   RecommendedFormation
@@ -23,22 +26,29 @@ export class Recommendations implements OnInit {
   loading = true;
   errorMessage = '';
   studentId: number | null = null;
+
   feedbacks: { [formationId: number]: string } = {};
 
   constructor(
     private authService: Auth,
     private recommendationService: RecommendationService,
-    private feedbackService: FeedbackService
+    private feedbackService: FeedbackService,
+    private notificationService: NotificationService
   ) {}
 
   ngOnInit(): void {
+
     this.authService.getMyProfile().subscribe({
 
       next: (user) => {
+
         this.studentId = user.id;
 
         const interests = typeof user.interests === 'string'
-          ? user.interests.split(',').map((item: string) => item.trim()).filter(Boolean)
+          ? user.interests
+              .split(',')
+              .map((item: string) => item.trim())
+              .filter(Boolean)
           : Array.isArray(user.interests)
             ? user.interests
             : [];
@@ -49,14 +59,56 @@ export class Recommendations implements OnInit {
           preferredFormat: user.preferredFormat ?? ''
         };
 
-        this.chargerRecommandations(request);
+        // 1. Charger les feedbacks avant les recommandations
+        this.feedbackService
+          .getFeedbacksEtudiant(this.studentId!)
+          .subscribe({
+
+            next: (response) => {
+
+              this.feedbacks = {};
+
+              response.forEach((feedback) => {
+                this.feedbacks[feedback.formationId] =
+                  feedback.decision;
+              });
+
+              console.log(
+                'FEEDBACKS RÉCUPÉRÉS :',
+                this.feedbacks
+              );
+
+              // 2. Charger les recommandations
+              this.chargerRecommandations(request);
+            },
+
+            error: (error) => {
+
+              console.error(
+                'Erreur chargement feedbacks :',
+                error
+              );
+
+              // On continue même si la récupération échoue
+              this.chargerRecommandations(request);
+            }
+
+          });
       },
 
       error: (error) => {
-        console.error('Erreur récupération profil :', error);
-        this.errorMessage = 'Impossible de récupérer votre profil.';
+
+        console.error(
+          'Erreur récupération profil :',
+          error
+        );
+
+        this.errorMessage =
+          'Impossible de récupérer votre profil.';
+
         this.loading = false;
       }
+
     });
   }
 
@@ -76,19 +128,44 @@ export class Recommendations implements OnInit {
       .subscribe({
 
         next: (response) => {
-          this.recommendations = response.recommendations ?? [];
+
+          this.recommendations =
+            response.recommendations ?? [];
+
           this.loading = false;
-          console.log('RECOMMANDATIONS :', response);
+
+          console.log('FORMATIONS RECOMMANDÉES :');
+
+          console.table(
+            this.recommendations.map((formation) => ({
+              id: formation.formationId,
+              title: formation.title,
+              feedback:
+                this.feedbacks[formation.formationId] ?? 'AUCUN'
+            }))
+          );
         },
 
         error: (error) => {
-          console.error('Erreur recommandations :', error);
-          this.errorMessage = 'Impossible de générer vos recommandations.';
+
+          console.error(
+            'Erreur recommandations :',
+            error
+          );
+
+          this.errorMessage =
+            'Impossible de générer vos recommandations.';
+
           this.loading = false;
         }
+
       });
   }
-  donnerFeedback(formationId: number, decision: string): void {
+
+  donnerFeedback(
+    formationId: number,
+    decision: string
+  ): void {
 
     if (this.studentId === null) {
       return;
@@ -104,25 +181,38 @@ export class Recommendations implements OnInit {
       decision: decision
     };
 
-    this.feedbackService.envoyerFeedback(feedback).subscribe({
+    this.feedbackService
+      .envoyerFeedback(feedback)
+      .subscribe({
 
-      next: () => {
-        this.feedbacks[formationId] = decision;
+        next: () => {
 
-        console.log('Feedback enregistré :', feedback);
+          this.feedbacks[formationId] = decision;
 
-        alert(
-          decision === 'ACCEPTED'
-            ? 'Merci ! Vous avez accepté cette recommandation.'
-            : 'Votre refus a bien été enregistré.'
-        );
-      },
+          console.log(
+            'FEEDBACK ENREGISTRÉ :',
+            feedback
+          );
 
-      error: (error) => {
-        console.error('Erreur enregistrement feedback :', error);
-        alert('Impossible d’enregistrer votre décision.');
-      }
+          this.notificationService.success(
+            decision === 'ACCEPTED'
+              ? 'Merci ! Vous avez accepté cette recommandation.'
+              : 'Votre refus a bien été enregistré.'
+          );
+        },
 
-    });
+        error: (error) => {
+
+          console.error(
+            'Erreur enregistrement feedback :',
+            error
+          );
+
+          this.notificationService.error(
+            'Impossible d’enregistrer votre décision.'
+          );
+        }
+
+      });
   }
 }

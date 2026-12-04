@@ -6,6 +6,7 @@ import { forkJoin } from 'rxjs';
 import { Auth } from '../../services/auth';
 import { InteractionService } from '../../services/interaction';
 import { FormationService, Formation } from '../../services/formation';
+import { NotificationService } from '../../shared/notification';
 
 @Component({
   selector: 'app-favoris',
@@ -24,7 +25,8 @@ export class Favoris implements OnInit {
   constructor(
     private authService: Auth,
     private interactionService: InteractionService,
-    private formationService: FormationService
+    private formationService: FormationService,
+    private notificationService: NotificationService
   ) {}
 
   ngOnInit(): void {
@@ -94,11 +96,15 @@ export class Favoris implements OnInit {
         this.formations =
           this.formations.filter(item => item.id !== formationId);
 
-        alert('Formation retirée des favoris.');
+        this.notificationService.success(
+          'Formation retirée des favoris.'
+        );
       },
       error: (error) => {
         console.error('Erreur suppression favori :', error);
-        alert('Impossible de retirer cette formation des favoris.');
+        this.notificationService.error(
+          'Impossible de retirer cette formation des favoris.'
+        );
       }
     });
   }

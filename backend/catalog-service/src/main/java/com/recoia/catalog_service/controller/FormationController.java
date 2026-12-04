@@ -1,12 +1,17 @@
+
 package com.recoia.catalog_service.controller;
 
 import com.recoia.catalog_service.entity.Formation;
+import com.recoia.catalog_service.service.FormationImportService;
 import com.recoia.catalog_service.service.FormationService;
 
 import jakarta.validation.Valid;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
 
 @RestController
@@ -14,9 +19,13 @@ import java.util.List;
 public class FormationController {
 
     private final FormationService formationService;
+    private final FormationImportService formationImportService;
 
-    public FormationController(FormationService formationService) {
+    public FormationController(
+            FormationService formationService,
+            FormationImportService formationImportService) {
         this.formationService = formationService;
+        this.formationImportService = formationImportService;
     }
 
     // Ajouter une formation
@@ -75,5 +84,19 @@ public class FormationController {
     @GetMapping("/search")
     public List<Formation> searchByTitle(@RequestParam String title) {
         return formationService.searchByTitle(title);
+    }
+
+    // Importer des formations depuis un fichier CSV
+    @PostMapping("/import/csv")
+    public List<Formation> importCSV(
+            @RequestParam("file") MultipartFile file) throws IOException {
+        return formationImportService.importCSV(file);
+    }
+
+    // Importer des formations depuis un fichier JSON
+    @PostMapping("/import/json")
+    public List<Formation> importJSON(
+            @RequestParam("file") MultipartFile file) throws IOException {
+        return formationImportService.importJSON(file);
     }
 }

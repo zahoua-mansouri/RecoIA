@@ -1,8 +1,8 @@
+
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Auth } from '../../services/auth';
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -36,11 +36,25 @@ export class Login {
     }).subscribe({
       next: (response) => {
         sessionStorage.setItem('token', response.token);
+
         this.successMessage = response.message;
         this.loading = false;
 
+        // Lire le rôle depuis le token JWT
+        const payload = JSON.parse(
+          atob(response.token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))
+        );
+
+        const role = String(payload.role || '')
+          .replace('ROLE_', '')
+          .toUpperCase();
+
         setTimeout(() => {
-          this.router.navigate(['/dashboard']);
+          if (role === 'ADMIN') {
+            this.router.navigate(['/admin-dashboard']);
+          } else {
+            this.router.navigate(['/dashboard']);
+          }
         }, 1000);
       },
       error: (error) => {

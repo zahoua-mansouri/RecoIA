@@ -5,6 +5,7 @@ import { FormationService, Formation } from '../../services/formation';
 import { FormsModule } from '@angular/forms';
 import { Auth } from '../../services/auth';
 import { InteractionService } from '../../services/interaction';
+import { NotificationService } from '../../shared/notification';
 
 @Component({
   selector: 'app-catalogue',
@@ -67,7 +68,8 @@ export class Catalogue implements OnInit {
   constructor(
     private formationService: FormationService,
     private authService: Auth,
-    private interactionService: InteractionService
+    private interactionService: InteractionService,
+  private notificationService: NotificationService
   ) {}
 
   ngOnInit(): void {
@@ -123,12 +125,16 @@ export class Catalogue implements OnInit {
 
   ajouterAuxFavoris(formationId: number): void {
   if (this.studentId === null) {
-    alert('Veuillez vous connecter.');
+    this.notificationService.warning(
+      'Veuillez vous connecter.'
+    );
     return;
   }
 
   if (this.favoriteFormationIds.includes(formationId)) {
-    alert('Cette formation est déjà dans vos favoris.');
+    this.notificationService.info(
+      'Cette formation est déjà dans vos favoris.'
+    );
     return;
   }
 
@@ -138,11 +144,15 @@ export class Catalogue implements OnInit {
     ).subscribe({
       next: () => {
         this.favoriteFormationIds.push(formationId);
-        alert('Formation ajoutée aux favoris ❤️');
+        this.notificationService.success(
+          'Formation ajoutée aux favoris ❤️'
+        );
       },
       error: (error) => {
         console.error('Erreur ajout favori :', error);
-        alert('Impossible d’ajouter cette formation aux favoris.');
+        this.notificationService.error(
+          'Impossible d’ajouter cette formation aux favoris.'
+        );
       }
     });
   }

@@ -28,7 +28,7 @@ spring:
                 - Path=/api/interactions/**
 
             - id: feedback-service
-              uri: lb://feedback-service
+              uri: lb://interaction-service
               predicates:
                 - Path=/api/feedbacks/**
 

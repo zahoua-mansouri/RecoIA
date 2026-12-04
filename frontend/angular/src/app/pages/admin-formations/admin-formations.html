@@ -1,0 +1,310 @@
+
+<div class="admin-page">
+
+  <header class="navbar">
+    <a routerLink="/admin-dashboard" class="logo">
+      <span class="logo-icon">R</span>
+      Reco<span>IA</span>
+    </a>
+
+    <nav>
+      <a routerLink="/admin-dashboard">Tableau de bord</a>
+      <a routerLink="/admin-formations" class="active">
+        Gestion des formations
+      </a>
+
+      <button
+        type="button"
+        class="logout-button"
+        (click)="deconnecter()">
+        Déconnexion
+      </button>
+    </nav>
+  </header>
+
+  <!-- Importation du catalogue -->
+  <div class="import-section">
+    <h2>Importer un catalogue</h2>
+    <p>Importez plusieurs formations depuis un fichier CSV ou JSON.</p>
+
+    <div class="import-controls">
+      <input
+        type="file"
+        accept=".csv,.json"
+        (change)="onFileSelected($event)"
+      />
+
+      <button
+        type="button"
+        class="import-button"
+        (click)="importerCatalogue()"
+        [disabled]="!selectedFile"
+      >
+        Importer le fichier
+      </button>
+    </div>
+
+  @if (selectedFile) {
+    <p class="selected-file">
+      Fichier sélectionné : {{ selectedFile.name }}
+    </p>
+  }
+</div>
+
+
+  <main class="content">
+
+    <section class="page-heading">
+      <span class="eyebrow">ESPACE ADMINISTRATEUR</span>
+      <h1>Gestion des <span>formations</span></h1>
+      <p>Ajoutez, consultez, modifiez et gérez le catalogue des formations.</p>
+    </section>
+
+    @if (successMessage) {
+      <div class="success-message">{{ successMessage }}</div>
+    }
+
+    @if (errorMessage) {
+      <div class="error-message">{{ errorMessage }}</div>
+    }
+
+    <section class="form-section">
+
+      <h2>{{ editing ? 'Modifier une formation' : 'Ajouter une formation' }}</h2>
+
+      <form (ngSubmit)="enregistrerFormation()" #formationForm="ngForm">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Titre *</label>
+            <input type="text" name="title"
+              [(ngModel)]="formation.title" required
+              placeholder="Ex : Introduction au Machine Learning">
+          </div>
+
+          <div class="form-group">
+            <label>Catégorie *</label>
+            <input type="text" name="category"
+              [(ngModel)]="formation.category" required
+              placeholder="Ex : Intelligence Artificielle">
+          </div>
+
+          <div class="form-group">
+            <label>Niveau *</label>
+            <select name="level" [(ngModel)]="formation.level" required>
+              <option value="">Choisir un niveau</option>
+              <option value="Débutant">Débutant</option>
+              <option value="Intermédiaire">Intermédiaire</option>
+              <option value="Avancé">Avancé</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Format *</label>
+            <select name="format" [(ngModel)]="formation.format" required>
+              <option value="">Choisir un format</option>
+              <option value="En ligne">En ligne</option>
+              <option value="Présentiel">Présentiel</option>
+              <option value="Hybride">Hybride</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Durée (heures) *</label>
+            <input type="number" name="durationHours"
+              [(ngModel)]="formation.durationHours" required min="1">
+          </div>
+
+          <div class="form-group">
+            <label>Prix (DA) *</label>
+            <input type="number" name="price"
+              [(ngModel)]="formation.price" required min="0">
+          </div>
+
+          <div class="form-group full-width">
+            <label>Description *</label>
+            <textarea name="description"
+              [(ngModel)]="formation.description"
+              required rows="4"
+              placeholder="Présentez cette formation..."></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <label>Compétences abordées</label>
+            <input type="text" name="skills"
+              [(ngModel)]="formation.skills"
+              placeholder="Python, Machine Learning, SQL...">
+          </div>
+
+          <div class="form-group full-width">
+            <label>Lien d'inscription</label>
+            <input type="url" name="registrationUrl"
+              [(ngModel)]="formation.registrationUrl"
+              placeholder="https://...">
+          </div>
+
+          <div class="form-group full-width">
+            <label>URL de l'image</label>
+            <input type="url" name="imageUrl"
+              [(ngModel)]="formation.imageUrl"
+              placeholder="https://...">
+          </div>
+
+          <div class="form-group full-width">
+            <label>URL de la vidéo</label>
+            <input type="url" name="videoUrl"
+              [(ngModel)]="formation.videoUrl"
+              placeholder="https://...">
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" [disabled]="formationForm.invalid">
+            {{ editing ? 'Enregistrer les modifications' : 'Ajouter la formation' }}
+          </button>
+
+          @if (editing) {
+            <button type="button" class="cancel-button"
+              (click)="annulerModification()">
+              Annuler
+            </button>
+          }
+        </div>
+
+      </form>
+
+    </section>
+
+    <section class="catalog-section">
+
+      <h2>Catalogue des formations</h2>
+
+      @if (loading) {
+        <p>Chargement des formations...</p>
+      } @else {
+
+        @if (formations.length === 0) {
+          <p>Aucune formation disponible.</p>
+        }
+
+        <div class="formation-list">
+
+          @for (f of formations; track f.id) {
+            <article class="formation-card">
+
+              <div class="formation-info">
+                <h3>{{ f.title }}</h3>
+                <p>{{ f.category }} · {{ f.level }} · {{ f.format }}</p>
+                <small>{{ f.price }} DA · {{ f.durationHours }} heures</small>
+
+                <p>
+                  @if (f.registrationUrl) {
+                    <span class="link-available">Lien d'inscription renseigné</span>
+                  } @else {
+                    <span class="link-missing">Lien d'inscription manquant</span>
+                  }
+                </p>
+              </div>
+
+              <div class="card-actions">
+
+                <button type="button" class="view-button"
+                  (click)="consulterFormation(f)">
+                  Consulter
+                </button>
+
+                <button type="button" class="edit-button"
+                  (click)="modifierFormation(f)">
+                  Modifier
+                </button>
+
+                <button type="button" class="delete-button"
+                  (click)="supprimerFormation(f.id)">
+                  Supprimer
+                </button>
+
+              </div>
+
+            </article>
+          }
+
+        </div>
+      }
+
+    </section>
+
+    <!-- Fenêtre de consultation -->
+    @if (selectedFormation) {
+      <div class="modal-overlay" (click)="fermerConsultation()">
+
+        <div class="formation-modal" (click)="$event.stopPropagation()">
+
+          <button type="button" class="close-modal"
+            (click)="fermerConsultation()">
+            &times;
+          </button>
+
+          <span class="eyebrow">DÉTAILS DE LA FORMATION</span>
+
+          <h2>{{ selectedFormation.title }}</h2>
+
+          @if (selectedFormation.imageUrl) {
+            <img class="detail-image"
+              [src]="selectedFormation.imageUrl"
+              [alt]="selectedFormation.title">
+          }
+
+          <div class="detail-content">
+
+            <p><strong>Catégorie :</strong> {{ selectedFormation.category }}</p>
+            <p><strong>Niveau :</strong> {{ selectedFormation.level }}</p>
+            <p><strong>Format :</strong> {{ selectedFormation.format }}</p>
+            <p><strong>Durée :</strong> {{ selectedFormation.durationHours }} heures</p>
+            <p><strong>Prix :</strong> {{ selectedFormation.price }} DA</p>
+
+            <div class="detail-description">
+              <strong>Description :</strong>
+              <p>{{ selectedFormation.description }}</p>
+            </div>
+
+            <p>
+              <strong>Compétences :</strong>
+              {{ selectedFormation.skills || 'Non renseignées' }}
+            </p>
+
+            @if (selectedFormation.registrationUrl) {
+              <p>
+                <strong>Inscription :</strong>
+                <a [href]="selectedFormation.registrationUrl"
+                  target="_blank" rel="noopener noreferrer">
+                  Consulter le lien d'inscription
+                </a>
+              </p>
+            }
+
+            @if (selectedFormation.videoUrl) {
+              <p>
+                <strong>Vidéo :</strong>
+                <a [href]="selectedFormation.videoUrl"
+                  target="_blank" rel="noopener noreferrer">
+                  Voir la vidéo
+                </a>
+              </p>
+            }
+
+          </div>
+
+          <button type="button" class="close-button"
+            (click)="fermerConsultation()">
+            Fermer
+          </button>
+
+        </div>
+      </div>
+    }
+
+  </main>
+
+</div>

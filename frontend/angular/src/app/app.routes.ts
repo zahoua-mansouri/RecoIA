@@ -1,3 +1,4 @@
+
 import { Routes } from '@angular/router';
 
 import { Login } from './pages/login/login';
@@ -7,8 +8,9 @@ import { Catalogue } from './pages/catalogue/catalogue';
 import { FormationDetail } from './pages/formation-detail/formation-detail';
 import { Favoris } from './pages/favoris/favoris';
 import { Recommendations } from './pages/recommendations/recommendations';
-
-import { authGuard } from './guards/auth-guard';
+import { AdminDashboard } from './pages/admin-dashboard/admin-dashboard';
+import { AdminFormations } from './pages/admin-formations/admin-formations';
+import { authGuard, adminGuard } from './guards/auth-guard';
 
 export const routes: Routes = [
   { path: 'login', component: Login },
@@ -19,6 +21,9 @@ export const routes: Routes = [
   { path: 'formation/:id', component: FormationDetail, canActivate: [authGuard] },
   { path: 'favoris', component: Favoris, canActivate: [authGuard] },
   { path: 'recommendations', component: Recommendations, canActivate: [authGuard] },
+
+  { path: 'admin-dashboard', component: AdminDashboard, canActivate: [adminGuard] },
+  { path: 'admin-formations', component: AdminFormations, canActivate: [adminGuard] },
 
   { path: '', redirectTo: 'login', pathMatch: 'full' },
   { path: '**', redirectTo: 'login' }

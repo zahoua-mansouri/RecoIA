@@ -1,5 +1,3 @@
-package com.recoia.recommendation_service.service;
-
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;

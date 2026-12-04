@@ -1,0 +1,57 @@
+@if (visible) {
+  <div class="popup-overlay" (click)="fermer()">
+
+    <div
+      class="popup-container"
+      [class.success]="type === 'success'"
+      [class.error]="type === 'error'"
+      [class.warning]="type === 'warning'"
+      [class.info]="type === 'info'"
+      [class.confirm]="type === 'confirm'"
+      (click)="$event.stopPropagation()"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="title"
+    >
+
+      <div class="popup-icon">
+        @if (type === 'success') {
+          <span>✓</span>
+        } @else if (type === 'error') {
+          <span>✕</span>
+        } @else if (type === 'warning') {
+          <span>!</span>
+        } @else if (type === 'confirm') {
+          <span>?</span>
+        } @else {
+          <span>i</span>
+        }
+      </div>
+
+      <h2>{{ title }}</h2>
+
+      <p>{{ message }}</p>
+
+      <div class="popup-actions">
+
+        @if (showCancel) {
+          <button
+            class="cancel-button"
+            (click)="fermer()"
+          >
+            {{ cancelText }}
+          </button>
+        }
+
+        <button
+          class="confirm-button"
+          (click)="type === 'confirm' ? confirmer() : fermer()"
+        >
+          {{ confirmText }}
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+}

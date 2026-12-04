@@ -1,0 +1,166 @@
+
+<div class="admin-dashboard">
+
+  <header class="navbar">
+    <a routerLink="/admin-dashboard" class="logo">
+      <span class="logo-icon">R</span>
+      Reco<span>IA</span>
+    </a>
+
+    <nav>
+      <a routerLink="/admin-dashboard" class="active">
+        Tableau de bord
+      </a>
+
+      <a routerLink="/admin-formations">
+        Gestion des formations
+      </a>
+
+      <button
+        type="button"
+        class="logout-button"
+        (click)="deconnecter()">
+        Déconnexion
+      </button>
+    </nav>
+  </header>
+
+  <main class="content">
+
+    <section class="page-heading">
+      <span class="eyebrow">ESPACE ADMINISTRATEUR</span>
+      <h1>Tableau de bord <span>administrateur</span></h1>
+      <p>Suivez l'activité et les performances de RecoIA.</p>
+    </section>
+
+    @if (loading) {
+      <div class="status">Chargement des statistiques...</div>
+    }
+
+    @if (errorMessage) {
+      <div class="error-message">{{ errorMessage }}</div>
+    }
+
+    @if (!loading && !errorMessage) {
+
+      <section class="statistics-grid">
+
+        <article class="stat-card">
+          <span class="stat-icon">🎓</span>
+          <div>
+            <p>Formations disponibles</p>
+            <h2>{{ totalFormations }}</h2>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon">👁️</span>
+          <div>
+            <p>Consultations</p>
+            <h2>{{ totalConsultations }}</h2>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon">❤️</span>
+          <div>
+            <p>Favoris</p>
+            <h2>{{ totalFavoris }}</h2>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon">✅</span>
+          <div>
+            <p>Recommandations acceptées</p>
+            <h2>{{ totalAcceptees }}</h2>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon">❌</span>
+          <div>
+            <p>Recommandations refusées</p>
+            <h2>{{ totalRefusees }}</h2>
+          </div>
+        </article>
+
+      </section>
+
+      <section class="dashboard-section">
+
+        <h2>Formations par catégorie</h2>
+
+        @if (formationsParCategorie.length === 0) {
+          <p>Aucune catégorie disponible.</p>
+        } @else {
+
+          <div class="category-list">
+            @for (item of formationsParCategorie; track item.category) {
+
+              <div class="category-item">
+                <div class="category-info">
+                  <strong>{{ item.category }}</strong>
+                  <span>{{ item.count }} formation(s)</span>
+                </div>
+
+                <div class="progress-bar">
+                  <div
+                    class="progress-fill"
+                    [style.width.%]="totalFormations > 0 ? (item.count / totalFormations) * 100 : 0">
+                  </div>
+                </div>
+              </div>
+
+            }
+          </div>
+
+        }
+
+      </section>
+
+      <section class="dashboard-section">
+
+        <h2>Les 5 formations les plus consultées</h2>
+
+        @if (formationsPopulaires.length === 0) {
+          <p>Aucune formation disponible.</p>
+        } @else {
+
+          <div class="popular-list">
+
+            @for (formation of formationsPopulaires; track formation.title) {
+
+              <article class="popular-item">
+                <div>
+                  <h3>{{ formation.title }}</h3>
+                  <p>Nombre de consultations</p>
+                </div>
+
+                <span class="consultation-count">
+                  {{ formation.consultations }}
+                </span>
+              </article>
+
+            }
+
+          </div>
+
+        }
+
+      </section>
+
+      <section class="quick-actions">
+        <h2>Gestion du catalogue</h2>
+        <p>Accédez à la gestion des formations.</p>
+
+        <a routerLink="/admin-formations" class="manage-button">
+          Gérer les formations →
+        </a>
+      </section>
+
+    }
+
+  </main>
+
+</div>
