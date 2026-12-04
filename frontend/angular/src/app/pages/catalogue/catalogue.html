@@ -1,0 +1,185 @@
+<div class="catalogue">
+
+  <header class="navbar">
+    <a routerLink="/dashboard" class="logo">
+      <span class="logo-icon">R</span>
+      <span>Reco<span class="logo-highlight">IA</span></span>
+    </a>
+
+    <nav>
+      <a routerLink="/dashboard">Accueil</a>
+      <a routerLink="/catalogue" class="active">Formations</a>
+      <a routerLink="/favoris">Favoris</a>
+      <a routerLink="/recommendations">Recommandations IA</a>
+    </nav>
+  </header>
+
+  <main class="content">
+
+    <section class="catalogue-hero">
+      <span class="eyebrow">APPRENEZ ET PROGRESSEZ</span>
+      <h1>Explorez notre <span>catalogue</span></h1>
+      <p>
+        Trouvez les formations qui correspondent à vos ambitions
+        et développez de nouvelles compétences.
+      </p>
+    </section>
+
+    <section class="search-section">
+
+      <div class="search-container">
+        <span class="search-icon">⌕</span>
+        <input
+          type="text"
+          placeholder="Rechercher une formation, une catégorie..."
+          [(ngModel)]="searchTerm"
+        />
+      </div>
+
+      <div class="filters-container">
+
+        <select [(ngModel)]="selectedCategory">
+          <option value="">Toutes les catégories</option>
+          @for (category of categories; track category) {
+            <option [value]="category">{{ category }}</option>
+          }
+        </select>
+
+        <select [(ngModel)]="selectedLevel">
+          <option value="">Tous les niveaux</option>
+          @for (level of levels; track level) {
+            <option [value]="level">{{ level }}</option>
+          }
+        </select>
+
+        <select [(ngModel)]="selectedFormat">
+          <option value="">Tous les formats</option>
+          @for (format of formats; track format) {
+            <option [value]="format">{{ format }}</option>
+          }
+        </select>
+
+        <button
+          type="button"
+          class="reset-button"
+          (click)="searchTerm = ''; selectedCategory = ''; selectedLevel = ''; selectedFormat = ''">
+          Réinitialiser
+        </button>
+
+      </div>
+
+    </section>
+
+    @if (loading) {
+      <div class="status">
+        <span>⏳</span>
+        Chargement des formations...
+      </div>
+    }
+
+    @if (errorMessage) {
+      <div class="error">
+        {{ errorMessage }}
+      </div>
+    }
+
+    @if (!loading && !errorMessage && filteredFormations.length === 0) {
+      <div class="empty-state">
+        <span>📚</span>
+        <h2>Aucune formation trouvée</h2>
+        <p>
+          @if (searchTerm.trim()) {
+            Aucune formation ne correspond à votre recherche.
+          } @else {
+            Aucune formation disponible pour le moment.
+          }
+        </p>
+      </div>
+    }
+
+    @if (!loading && !errorMessage && filteredFormations.length > 0) {
+
+      <div class="results-heading">
+        <div>
+          <span class="eyebrow">À DÉCOUVRIR</span>
+          <h2>Nos formations</h2>
+        </div>
+
+        <span class="results-count">
+          {{ filteredFormations.length }} formation(s)
+        </span>
+      </div>
+
+      <div class="formations-grid">
+
+        @for (formation of filteredFormations; track formation.id) {
+
+          <article class="formation-card">
+
+            <div class="image-container">
+              @if (formation.imageUrl) {
+                <img
+                  [src]="formation.imageUrl"
+                  [alt]="formation.title"
+                  class="formation-image"
+                />
+              } @else {
+                <div class="image-placeholder">🎓</div>
+              }
+
+              <span class="category">{{ formation.category }}</span>
+            </div>
+
+            <div class="formation-content">
+
+              <div class="card-top">
+                <span class="level">{{ formation.level }}</span>
+
+                <button
+                  type="button"
+                  class="favorite-button"
+                  [disabled]="favoriteFormationIds.includes(formation.id)"
+                  (click)="ajouterAuxFavoris(formation.id)">
+                  {{ favoriteFormationIds.includes(formation.id)
+                    ? '❤️'
+                    : '🤍' }}
+                </button>
+              </div>
+
+              <h3>{{ formation.title }}</h3>
+
+              <p class="description">{{ formation.description }}</p>
+
+              <div class="details">
+                <span>◷ {{ formation.durationHours }} heures</span>
+                <span>▣ {{ formation.format }}</span>
+              </div>
+
+              <div class="card-footer">
+                <div class="price">
+                  <strong>{{ formation.price }} DA</strong>
+                  <small>Prix de la formation</small>
+                </div>
+
+                <a
+                  [routerLink]="['/formation', formation.id]"
+                  class="details-button">
+                  Découvrir →
+                </a>
+              </div>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+    }
+
+    <footer class="catalogue-footer">
+      RecoIA © 2026 — Trouvez la formation qui vous ressemble.
+    </footer>
+
+  </main>
+</div>

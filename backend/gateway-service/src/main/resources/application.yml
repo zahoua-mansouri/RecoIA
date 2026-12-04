@@ -11,6 +11,11 @@ spring:
               uri: lb://user-service
               predicates:
                 - Path=/api/users/**
+            
+            - id: auth-service
+              uri: lb://user-service
+              predicates:
+                - Path=/api/auth/**
 
             - id: catalog-service
               uri: lb://catalog-service
@@ -21,6 +26,11 @@ spring:
               uri: lb://interaction-service
               predicates:
                 - Path=/api/interactions/**
+
+            - id: feedback-service
+              uri: lb://feedback-service
+              predicates:
+                - Path=/api/feedbacks/**
 
             - id: recommendation-service
               uri: lb://recommendation-service

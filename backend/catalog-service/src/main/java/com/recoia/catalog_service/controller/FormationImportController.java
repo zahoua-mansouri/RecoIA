@@ -1,19 +1,22 @@
 package com.recoia.catalog_service.controller;
 
-import com.recoia.catalog_service.entity.Formation;
-import com.recoia.catalog_service.service.FormationImportService;
-
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
-
 import java.io.IOException;
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
+
+import com.recoia.catalog_service.entity.Formation;
+import com.recoia.catalog_service.service.FormationImportService;
+
 @RestController
 @RequestMapping("/api/formations/import")
-@CrossOrigin(origins = "*")
 public class FormationImportController {
 
     private final FormationImportService importService;

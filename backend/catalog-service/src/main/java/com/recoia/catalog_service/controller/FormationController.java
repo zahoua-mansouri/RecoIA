@@ -11,7 +11,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/formations")
-@CrossOrigin(origins = "*")
 public class FormationController {
 
     private final FormationService formationService;

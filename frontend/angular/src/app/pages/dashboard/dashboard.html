@@ -1,0 +1,107 @@
+<div class="dashboard">
+
+  <header class="navbar">
+    <a routerLink="/dashboard" class="logo">
+      <span class="logo-icon">R</span>
+      <span>Reco<span class="logo-highlight">IA</span></span>
+    </a>
+
+    <nav>
+      <a routerLink="/dashboard" class="active">Accueil</a>
+      <a routerLink="/catalogue">Formations</a>
+      <a routerLink="/favoris">Favoris</a>
+      <a routerLink="/recommendations">Recommandations IA</a>
+    </nav>
+
+    <button class="logout-button" (click)="deconnexion()">
+      Déconnexion ↗
+    </button>
+  </header>
+
+  <main class="content">
+
+    <section class="hero">
+      <div class="hero-text">
+        <span class="eyebrow">VOTRE PARCOURS, VOTRE AVENIR</span>
+
+        <h1>Apprenez mieux.<br>
+          <span>Évoluez à votre rythme.</span>
+        </h1>
+
+        <p>
+          Découvrez des formations adaptées à vos intérêts,
+          à votre niveau académique et à vos ambitions.
+        </p>
+
+        <div class="hero-actions">
+          <a routerLink="/catalogue" class="primary-button">
+            Explorer les formations →
+          </a>
+
+          <a routerLink="/recommendations" class="secondary-button">
+            ✨ Mes recommandations
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-illustration">
+        <div class="illustration-circle">
+          <span>🎓</span>
+        </div>
+        <div class="floating-card">
+          <span>🤖</span>
+          <div>
+            <strong>RecoIA</strong>
+            <small>Votre assistant intelligent</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-heading">
+      <div>
+        <span class="eyebrow">VOTRE ESPACE</span>
+        <h2>Tout commence ici</h2>
+        <p>Retrouvez facilement vos outils d'apprentissage.</p>
+      </div>
+    </section>
+
+    <section class="quick-access">
+
+      <a routerLink="/catalogue" class="feature-card catalogue-card">
+        <div class="feature-icon">📚</div>
+        <span class="feature-label">EXPLORATION</span>
+        <h3>Catalogue des formations</h3>
+        <p>Parcourez les formations et trouvez celles qui vous intéressent.</p>
+        <span class="card-link">Découvrir les formations →</span>
+      </a>
+
+      <a routerLink="/recommendations" class="feature-card ai-card">
+        <div class="feature-icon">✨</div>
+        <span class="feature-label">INTELLIGENCE ARTIFICIELLE</span>
+        <h3>Recommandations personnalisées</h3>
+        <p>Recevez des suggestions basées sur votre profil et vos centres d'intérêt.</p>
+        <span class="card-link">Voir mes recommandations →</span>
+      </a>
+
+      <a routerLink="/favoris" class="feature-card favorites-card">
+        <div class="feature-icon">❤️</div>
+        <span class="feature-label">VOTRE SÉLECTION</span>
+        <h3>Mes formations favorites</h3>
+        <p>Gardez vos formations préférées à portée de main.</p>
+        <div class="favorite-count">
+          <strong>{{ favoritesCount }}</strong>
+          <span>formation(s) enregistrée(s)</span>
+        </div>
+        <span class="card-link">Voir mes favoris →</span>
+      </a>
+
+    </section>
+
+    <footer class="dashboard-footer">
+      <span>RecoIA © 2026</span>
+      <span>Construisez votre avenir, une formation à la fois.</span>
+    </footer>
+
+  </main>
+</div>

@@ -1,0 +1,156 @@
+<div class="recommendations-page">
+
+  <nav class="navbar">
+    <a routerLink="/dashboard" class="brand">
+      <span class="brand-icon">🎓</span>
+      <span>RecoIA</span>
+    </a>
+
+    <div class="nav-links">
+      <a routerLink="/dashboard">Dashboard</a>
+      <a routerLink="/catalogue">Formations</a>
+      <a routerLink="/favoris">Mes favoris</a>
+      <a routerLink="/recommendations" class="active">Recommandations IA</a>
+    </div>
+  </nav>
+
+  <main class="main-content">
+
+    <section class="hero">
+      <div class="hero-text">
+        <span class="hero-label">INTELLIGENCE ARTIFICIELLE</span>
+        <h1>Vos recommandations personnalisées ✨</h1>
+        <p>
+          Découvrez les formations sélectionnées par notre intelligence
+          artificielle selon votre profil, votre niveau et vos centres d'intérêt.
+        </p>
+      </div>
+
+      <div class="hero-icon">🤖</div>
+    </section>
+
+    <section class="section-header">
+      <div>
+        <h2>Vos formations recommandées</h2>
+        <p>Une sélection adaptée à votre parcours académique.</p>
+      </div>
+
+      @if (!loading && !errorMessage && recommendations.length > 0) {
+        <span class="result-count">
+          {{ recommendations.length }} formation(s)
+        </span>
+      }
+    </section>
+
+    @if (loading) {
+      <div class="loading-state">
+        <div class="loader"></div>
+        <h3>Analyse de votre profil...</h3>
+        <p>Notre IA recherche les formations qui vous correspondent.</p>
+      </div>
+    }
+
+    @if (!loading && errorMessage) {
+      <div class="error-message">
+        <span>⚠️</span>
+        <div>
+          <h3>Une erreur est survenue</h3>
+          <p>{{ errorMessage }}</p>
+        </div>
+      </div>
+    }
+
+    @if (!loading && !errorMessage && recommendations.length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">🔍</div>
+        <h2>Aucune recommandation disponible</h2>
+        <p>
+          Complétez votre profil avec votre niveau académique et vos centres
+          d'intérêt pour obtenir des suggestions personnalisées.
+        </p>
+        <a routerLink="/catalogue" class="secondary-button">
+          Explorer le catalogue
+        </a>
+      </div>
+    }
+
+    @if (!loading && !errorMessage && recommendations.length > 0) {
+      <div class="recommendations-grid">
+
+        @for (formation of recommendations; track formation.formationId) {
+          <article class="recommendation-card">
+
+            <div class="card-top">
+              <span class="category">{{ formation.category }}</span>
+
+              <div class="score">
+                <span class="score-icon">⭐</span>
+                <span>{{ formation.score | number:'1.0-2' }}%</span>
+              </div>
+            </div>
+
+            <div class="card-content">
+              <h3>{{ formation.title }}</h3>
+
+              <div class="level">
+                <span>🎯</span>
+                Niveau : {{ formation.level }}
+              </div>
+
+              <div class="reason">
+                <div class="reason-title">
+                  <span>💡</span>
+                  Pourquoi cette formation ?
+                </div>
+                <p>{{ formation.reason }}</p>
+              </div>
+            </div>
+
+           <div class="card-actions">
+
+              <button
+                class="accept-button"
+                [class.selected]="feedbacks[formation.formationId] === 'ACCEPTED'"
+                [disabled]="!!feedbacks[formation.formationId]"
+                (click)="donnerFeedback(formation.formationId, 'ACCEPTED')">
+
+                {{ feedbacks[formation.formationId] === 'ACCEPTED'
+                  ? '✓ Acceptée'
+                  : '✓ Accepter' }}
+
+              </button>
+
+              <button
+                class="reject-button"
+                [class.selected]="feedbacks[formation.formationId] === 'REJECTED'"
+                [disabled]="!!feedbacks[formation.formationId]"
+                (click)="donnerFeedback(formation.formationId, 'REJECTED')">
+
+                {{ feedbacks[formation.formationId] === 'REJECTED'
+                  ? '✕ Refusée'
+                  : '✕ Refuser' }}
+
+              </button>
+
+            </div>
+
+            <a
+              [routerLink]="['/formation', formation.formationId]"
+              class="details-button">
+              Voir la formation
+              <span>→</span>
+            </a>
+
+          </article>
+        }
+
+      </div>
+    }
+
+  </main>
+
+  <footer class="footer">
+    © 2026 RecoIA — Votre parcours, nos recommandations.
+  </footer>
+
+</div>

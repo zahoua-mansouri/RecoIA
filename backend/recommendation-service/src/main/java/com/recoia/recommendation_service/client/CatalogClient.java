@@ -1,10 +1,12 @@
+
 package com.recoia.recommendation_service.client;
 
-import com.recoia.recommendation_service.dto.FormationDTO;
+import java.util.List;
+
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
-import java.util.List;
+import com.recoia.recommendation_service.dto.FormationDTO;
 
 @Component
 public class CatalogClient {
@@ -17,10 +19,11 @@ public class CatalogClient {
                 .build();
     }
 
-    public List<FormationDTO> getAllFormations() {
+    public List<FormationDTO> getAllFormations(String authorization) {
 
         FormationDTO[] formations = restClient.get()
                 .uri("/api/formations")
+                .header("Authorization", authorization)
                 .retrieve()
                 .body(FormationDTO[].class);
 

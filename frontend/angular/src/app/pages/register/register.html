@@ -1,0 +1,126 @@
+<div class="register-page">
+
+  <div class="register-card">
+
+    <div class="register-brand">
+      <div class="brand-icon">🎓</div>
+      <h1>RecoIA</h1>
+      <p>Créez votre compte étudiant</p>
+    </div>
+
+    <div class="welcome">
+      <span class="welcome-label">REJOIGNEZ RECOIA</span>
+      <h2>Créer un compte</h2>
+      <p>Complétez vos informations pour découvrir les formations adaptées à votre profil.</p>
+    </div>
+
+    <form (ngSubmit)="sInscrire()">
+
+      <div class="form-group">
+        <label for="fullName">Nom complet</label>
+        <input
+          id="fullName"
+          type="text"
+          name="fullName"
+          [(ngModel)]="fullName"
+          placeholder="Votre nom complet"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Adresse e-mail</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="exemple@email.com"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Créer un mot de passe"
+          required
+          minlength="8"
+        />
+        <small>Minimum 8 caractères.</small>
+      </div>
+
+      <div class="form-group">
+        <label for="academicLevel">Niveau académique</label>
+        <select
+          id="academicLevel"
+          name="academicLevel"
+          [(ngModel)]="academicLevel"
+          required
+        >
+          <option value="">Choisir votre niveau</option>
+          <option value="Licence">Licence</option>
+          <option value="Master 1">Master 1</option>
+          <option value="Master 2">Master 2</option>
+          <option value="Doctorat">Doctorat</option>
+          <option value="Autre">Autre</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="interests">Centres d'intérêt</label>
+        <input
+          id="interests"
+          type="text"
+          name="interests"
+          [(ngModel)]="interests"
+          placeholder="Python, IA, Développement web..."
+        />
+        <small>Séparez vos centres d'intérêt par des virgules.</small>
+      </div>
+
+      <div class="form-group">
+        <label for="preferredFormat">Format de formation préféré</label>
+        <select
+          id="preferredFormat"
+          name="preferredFormat"
+          [(ngModel)]="preferredFormat"
+          required
+        >
+          <option value="">Choisir un format</option>
+          <option value="En ligne">En ligne</option>
+          <option value="Présentiel">Présentiel</option>
+          <option value="Hybride">Hybride</option>
+        </select>
+      </div>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Inscription en cours...' : 'Créer mon compte →' }}
+      </button>
+
+    </form>
+
+    @if (successMessage) {
+      <p class="success-message">{{ successMessage }}</p>
+    }
+
+    @if (errorMessage) {
+      <p class="error-message">{{ errorMessage }}</p>
+    }
+
+    <div class="login-link">
+      <span>Vous avez déjà un compte ?</span>
+      <a routerLink="/login">Se connecter</a>
+    </div>
+
+    <div class="register-footer">
+      © 2026 RecoIA — Votre parcours, nos recommandations.
+    </div>
+
+  </div>
+
+</div>

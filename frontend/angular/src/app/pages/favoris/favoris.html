@@ -1,0 +1,145 @@
+<div class="favoris-page">
+
+  <header class="navbar">
+    <a routerLink="/dashboard" class="logo">
+      <span class="logo-icon">R</span>
+      <span>Reco<span class="logo-highlight">IA</span></span>
+    </a>
+
+    <nav>
+      <a routerLink="/dashboard">Accueil</a>
+      <a routerLink="/catalogue">Formations</a>
+      <a routerLink="/favoris" class="active">Favoris</a>
+      <a routerLink="/recommendations">Recommandations IA</a>
+    </nav>
+  </header>
+
+  <main class="content">
+
+    <section class="favorites-hero">
+      <div>
+        <span class="eyebrow">VOTRE SÉLECTION PERSONNELLE</span>
+        <h1>Mes formations <span>favorites</span> ❤️</h1>
+        <p>
+          Retrouvez toutes les formations que vous avez aimées
+          et gardez vos prochaines opportunités à portée de main.
+        </p>
+      </div>
+
+      <div class="hero-icon">❤️</div>
+    </section>
+
+    @if (loading) {
+      <div class="status">
+        <span>⏳</span>
+        Chargement de vos favoris...
+      </div>
+    }
+
+    @if (errorMessage) {
+      <div class="error">
+        {{ errorMessage }}
+      </div>
+    }
+
+    @if (!loading && !errorMessage && formations.length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">🤍</div>
+        <h2>Votre sélection est encore vide</h2>
+        <p>
+          Explorez notre catalogue et ajoutez les formations
+          qui vous intéressent à vos favoris.
+        </p>
+
+        <a routerLink="/catalogue" class="catalogue-button">
+          Explorer les formations →
+        </a>
+      </div>
+    }
+
+    @if (!loading && !errorMessage && formations.length > 0) {
+
+      <section class="results-heading">
+        <div>
+          <span class="eyebrow">VOTRE COLLECTION</span>
+          <h2>Formations enregistrées</h2>
+        </div>
+
+        <span class="results-count">
+          {{ formations.length }} formation(s)
+        </span>
+      </section>
+
+      <div class="formations-grid">
+
+        @for (formation of formations; track formation.id) {
+
+          <article class="formation-card">
+
+            <div class="image-container">
+              @if (formation.imageUrl) {
+                <img
+                  [src]="formation.imageUrl"
+                  [alt]="formation.title"
+                  class="formation-image"
+                />
+              } @else {
+                <div class="image-placeholder">🎓</div>
+              }
+
+              <span class="category">{{ formation.category }}</span>
+            </div>
+
+            <div class="formation-content">
+
+              <div class="card-top">
+                <span class="level">{{ formation.level }}</span>
+                <span class="heart">❤️</span>
+              </div>
+
+              <h3>{{ formation.title }}</h3>
+
+              <p class="description">{{ formation.description }}</p>
+
+              <div class="details">
+                <span>◷ {{ formation.durationHours }} heures</span>
+                <span>▣ {{ formation.format }}</span>
+              </div>
+
+              <div class="card-footer">
+
+                <div class="price">
+                  <strong>{{ formation.price }} DA</strong>
+                  <small>Prix de la formation</small>
+                </div>
+
+                <a
+                  [routerLink]="['/formation', formation.id]"
+                  class="details-button">
+                  Découvrir →
+                </a>
+
+              </div>
+
+              <button
+                type="button"
+                class="remove-favorite-button"
+                (click)="retirerDesFavoris(formation.id)">
+                Retirer des favoris
+              </button>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+    }
+
+    <footer class="favorites-footer">
+      RecoIA © 2026 — Vos formations préférées, réunies au même endroit.
+    </footer>
+
+  </main>
+</div>

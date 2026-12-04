@@ -1,29 +1,25 @@
 package com.recoia.recommendation_service.service;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.Set;
+
+import org.springframework.stereotype.Service;
+
 import com.recoia.recommendation_service.client.AiClient;
 import com.recoia.recommendation_service.client.CatalogClient;
 import com.recoia.recommendation_service.client.InteractionClient;
-
 import com.recoia.recommendation_service.dto.FormationDTO;
 import com.recoia.recommendation_service.dto.RecommendationRequest;
 import com.recoia.recommendation_service.dto.RecommendationResponse;
 import com.recoia.recommendation_service.dto.RecommendedFormation;
-
 import com.recoia.recommendation_service.dto.ai.AiRecommendationResponse;
 import com.recoia.recommendation_service.dto.ai.AiRecommendedFormation;
-
-import com.recoia.recommendation_service.dto.interaction.InteractionDTO;
 import com.recoia.recommendation_service.dto.interaction.FeedbackDTO;
-
-import org.springframework.stereotype.Service;
-
-import java.util.List;
-import java.util.Locale;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.Locale;
-import java.util.ArrayList;
-import java.util.Objects;
+import com.recoia.recommendation_service.dto.interaction.InteractionDTO;
 
 @Service
 public class RecommendationService {
@@ -43,12 +39,13 @@ public class RecommendationService {
     }
 
     public RecommendationResponse generateRecommendations(
-            RecommendationRequest request) {
+            RecommendationRequest request,
+                String authorization) {
 
         Long studentId = request.getStudentId();
 
         List<FormationDTO> formations =
-                catalogClient.getAllFormations();
+                catalogClient.getAllFormations(authorization);
 
         List<InteractionDTO> interactions =
                 interactionClient.getStudentInteractions(studentId);

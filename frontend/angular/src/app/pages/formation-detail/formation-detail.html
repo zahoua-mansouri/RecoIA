@@ -1,0 +1,150 @@
+<div class="detail-page">
+
+  <header class="navbar">
+    <a routerLink="/dashboard" class="logo">
+      <span class="logo-icon">R</span>
+      <span>Reco<span class="logo-highlight">IA</span></span>
+    </a>
+
+    <nav>
+      <a routerLink="/dashboard">Accueil</a>
+      <a routerLink="/catalogue" class="active">Formations</a>
+      <a routerLink="/favoris">Favoris</a>
+      <a routerLink="/recommendations">Recommandations IA</a>
+    </nav>
+  </header>
+
+  <main class="content">
+
+    <a routerLink="/catalogue" class="back-button">
+      ← Retour au catalogue
+    </a>
+
+    <section class="page-heading">
+      <span class="eyebrow">DÉCOUVREZ ET APPRENEZ</span>
+      <h1>Détails de la <span>formation</span></h1>
+      <p>Toutes les informations pour faire le bon choix.</p>
+    </section>
+
+    @if (loading) {
+      <div class="status">
+        ⏳ Chargement de la formation...
+      </div>
+    }
+
+    @if (errorMessage) {
+      <div class="error">
+        {{ errorMessage }}
+      </div>
+    }
+
+    @if (formation; as f) {
+
+      <article class="formation-detail">
+
+        <div class="formation-image-container">
+          @if (f.imageUrl) {
+            <img
+              [src]="f.imageUrl"
+              [alt]="f.title"
+              class="formation-image"
+            />
+          } @else {
+            <div class="image-placeholder">🎓</div>
+          }
+
+          <span class="category">{{ f.category }}</span>
+        </div>
+
+        <div class="formation-content">
+
+          <span class="eyebrow">PRÉSENTATION DE LA FORMATION</span>
+
+          <h2>{{ f.title }}</h2>
+
+          <p class="description">{{ f.description }}</p>
+
+          <section class="information-section">
+            <h3>Informations générales</h3>
+
+            <div class="information-grid">
+
+              <div class="info-item">
+                <span class="info-icon">🎯</span>
+                <div>
+                  <small>Niveau</small>
+                  <strong>{{ f.level }}</strong>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <span class="info-icon">💻</span>
+                <div>
+                  <small>Format</small>
+                  <strong>{{ f.format }}</strong>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <span class="info-icon">⏱️</span>
+                <div>
+                  <small>Durée</small>
+                  <strong>{{ f.durationHours }} heures</strong>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <span class="info-icon">💰</span>
+                <div>
+                  <small>Prix</small>
+                  <strong>{{ f.price }} DA</strong>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <section class="skills-section">
+            <h3>Compétences abordées</h3>
+            <p>{{ f.skills || 'Informations non disponibles.' }}</p>
+          </section>
+
+          @if (f.videoUrl) {
+            <section class="video-section">
+              <h3>🎬 Vidéo de présentation</h3>
+
+              <video controls [src]="f.videoUrl">
+                Votre navigateur ne prend pas en charge la lecture vidéo.
+              </video>
+            </section>
+          }
+
+          <section class="registration-section">
+            <div>
+              <h3>Prêt à commencer ?</h3>
+              <p>Faites le premier pas vers de nouvelles compétences.</p>
+            </div>
+
+            @if (f.registrationUrl) {
+              <a
+                [href]="f.registrationUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="register-button">
+                S'inscrire à cette formation →
+              </a>
+            }
+          </section>
+
+        </div>
+
+      </article>
+
+    }
+
+    <footer class="detail-footer">
+      RecoIA © 2026 — Construisez votre avenir, une formation à la fois.
+    </footer>
+
+  </main>
+</div>
