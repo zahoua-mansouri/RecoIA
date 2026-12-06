@@ -1,3 +1,5 @@
+package com.recoia.recommendation_service.service;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -14,10 +16,12 @@ import com.recoia.recommendation_service.dto.FormationDTO;
 import com.recoia.recommendation_service.dto.RecommendationRequest;
 import com.recoia.recommendation_service.dto.RecommendationResponse;
 import com.recoia.recommendation_service.dto.RecommendedFormation;
-import com.recoia.recommendation_service.dto.ai.AiRecommendationResponse;
-import com.recoia.recommendation_service.dto.ai.AiRecommendedFormation;
 import com.recoia.recommendation_service.dto.interaction.FeedbackDTO;
 import com.recoia.recommendation_service.dto.interaction.InteractionDTO;
+import com.recoia.recommendation_service.repository.RecommendationHistoryRepository;
+import com.recoia.recommendation_service.service.RecommendationService;
+import com.recoia.recommendation_service.dto.ai.AiRecommendationResponse;
+import com.recoia.recommendation_service.dto.ai.AiRecommendedFormation;
 
 @Service
 public class RecommendationService {
@@ -25,15 +29,18 @@ public class RecommendationService {
     private final AiClient aiClient;
     private final CatalogClient catalogClient;
     private final InteractionClient interactionClient;
+    private final RecommendationHistoryRepository recommendationHistoryRepository;
 
     public RecommendationService(
-            AiClient aiClient,
-            CatalogClient catalogClient,
-            InteractionClient interactionClient) {
+        AiClient aiClient,
+        CatalogClient catalogClient,
+        InteractionClient interactionClient,
+        RecommendationHistoryRepository recommendationHistoryRepository) {
 
         this.aiClient = aiClient;
         this.catalogClient = catalogClient;
         this.interactionClient = interactionClient;
+        this.recommendationHistoryRepository = recommendationHistoryRepository;
     }
 
     public RecommendationResponse generateRecommendations(

@@ -32,6 +32,8 @@ public class SecurityConfig {
             )
 
             .authorizeHttpRequests(auth -> auth
+                // Consultation publique des images des formations
+                .requestMatchers("/uploads/formations/**").permitAll()
 
                 // Consultation des formations
                 .requestMatchers(

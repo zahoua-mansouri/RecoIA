@@ -12,13 +12,6 @@
       <a routerLink="/admin-formations" class="active">
         Gestion des formations
       </a>
-
-      <button
-        type="button"
-        class="logout-button"
-        (click)="deconnecter()">
-        Déconnexion
-      </button>
     </nav>
   </header>
 
@@ -145,10 +138,37 @@
           </div>
 
           <div class="form-group full-width">
-            <label>URL de l'image</label>
-            <input type="url" name="imageUrl"
-              [(ngModel)]="formation.imageUrl"
-              placeholder="https://...">
+            <label>Image de la formation</label>
+
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              (change)="onImageSelected($event)"
+            />
+
+            @if (imagePreview) {
+              <div class="image-preview">
+                <p>Aperçu de l'image :</p>
+
+                <div class="image-preview-container">
+                  <img
+                    [src]="imagePreview"
+                    alt="Aperçu de la formation"
+                  />
+
+                  <button
+                    type="button"
+                    class="remove-image-btn"
+                    (click)="supprimerImageSelectionnee()"
+                    title="Supprimer l'image sélectionnée"
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+            }
+
+            <small>Formats acceptés : JPG, PNG, WEBP — 5 Mo maximum.</small>
           </div>
 
           <div class="form-group full-width">
@@ -247,15 +267,16 @@
           </button>
 
           <span class="eyebrow">DÉTAILS DE LA FORMATION</span>
-
-          <h2>{{ selectedFormation.title }}</h2>
-
+          
           @if (selectedFormation.imageUrl) {
-            <img class="detail-image"
-              [src]="selectedFormation.imageUrl"
-              [alt]="selectedFormation.title">
+            <img
+              [src]="'http://localhost:8082' + selectedFormation.imageUrl"
+              [alt]="selectedFormation.title"
+              class="formation-image"
+            />
           }
 
+          <h2>{{ selectedFormation.title }}</h2>
           <div class="detail-content">
 
             <p><strong>Catégorie :</strong> {{ selectedFormation.category }}</p>

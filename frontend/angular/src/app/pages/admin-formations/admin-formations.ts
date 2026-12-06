@@ -1,8 +1,10 @@
-
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+
+import { of } from 'rxjs';
+import { switchMap } from 'rxjs/operators';
 
 import { Formation } from '../../services/formation';
 import { AdminFormationService } from '../../services/admin-formation';
@@ -21,6 +23,10 @@ export class AdminFormations implements OnInit {
   formation: Formation = this.nouvelleFormation();
 
   selectedFile: File | null = null;
+  // Image de la formation
+  imageFile: File | null = null;
+  imagePreview: string | null = null;
+
   // Formation sélectionnée pour la consultation
   selectedFormation: Formation | null = null;
 
@@ -85,21 +91,42 @@ export class AdminFormations implements OnInit {
           id: null as any
         });
 
-    operation.subscribe({
+    operation.pipe(
+      switchMap((savedFormation) => {
+
+        // Si une nouvelle image a été sélectionnée
+        if (this.imageFile) {
+          return this.adminFormationService.uploadImage(
+            savedFormation.id,
+            this.imageFile
+          );
+        }
+
+        // Sinon, conserver la formation sans nouvel upload
+        return of(savedFormation);
+      })
+    ).subscribe({
+
       next: () => {
         this.successMessage = this.editing
           ? 'Formation modifiée avec succès.'
           : 'Formation ajoutée avec succès.';
 
         this.formation = this.nouvelleFormation();
+        this.imageFile = null;
+        this.imagePreview = null;
         this.editing = false;
+
         this.chargerFormations();
       },
+
       error: (error) => {
         console.error(error);
+
         this.errorMessage =
-          'Une erreur est survenue lors de l’enregistrement.';
+          'Une erreur est survenue lors de l’enregistrement ou de l’envoi de l’image.';
       }
+
     });
   }
 
@@ -116,6 +143,12 @@ export class AdminFormations implements OnInit {
   modifierFormation(formation: Formation): void {
     this.formation = { ...formation };
     this.editing = true;
+    this.imageFile = null;
+    this.imagePreview = formation.imageUrl
+      ? (formation.imageUrl.startsWith('http')
+          ? formation.imageUrl
+          : 'http://localhost:8082' + formation.imageUrl)
+      : null;
     this.successMessage = '';
     this.errorMessage = '';
 
@@ -150,6 +183,8 @@ export class AdminFormations implements OnInit {
     this.editing = false;
     this.errorMessage = '';
     this.successMessage = '';
+    this.imageFile = null;
+    this.imagePreview = null;
   }
 
   // Récupérer le fichier sélectionné
@@ -201,5 +236,44 @@ onFileSelected(event: Event): void {
   deconnecter(): void {
     sessionStorage.removeItem('token');
     this.router.navigate(['/login']);
+  }
+
+  onImageSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+
+    if (!input.files || input.files.length === 0) {
+      return;
+    }
+
+    const file = input.files[0];
+
+    const allowedTypes = [
+      'image/jpeg',
+      'image/png',
+      'image/webp'
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+      this.errorMessage = 'Format invalide. Choisissez JPG, PNG ou WEBP.';
+      input.value = '';
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      this.errorMessage = 'L’image ne doit pas dépasser 5 Mo.';
+      input.value = '';
+      return;
+    }
+
+    this.imageFile = file;
+    this.imagePreview = URL.createObjectURL(file);
+
+    this.errorMessage = '';
+    this.successMessage = '';
+  }
+
+  supprimerImageSelectionnee(): void {
+    this.imageFile = null;
+    this.imagePreview = null;
   }
 }

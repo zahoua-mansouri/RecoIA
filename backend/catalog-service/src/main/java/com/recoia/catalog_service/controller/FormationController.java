@@ -4,6 +4,10 @@ package com.recoia.catalog_service.controller;
 import com.recoia.catalog_service.entity.Formation;
 import com.recoia.catalog_service.service.FormationImportService;
 import com.recoia.catalog_service.service.FormationService;
+import com.recoia.catalog_service.service.ImageStorageService;
+import com.recoia.catalog_service.service.ImageStorageService;
+
+import org.springframework.http.MediaType;
 
 import jakarta.validation.Valid;
 
@@ -20,12 +24,16 @@ public class FormationController {
 
     private final FormationService formationService;
     private final FormationImportService formationImportService;
+    private final ImageStorageService imageStorageService;
 
     public FormationController(
-            FormationService formationService,
-            FormationImportService formationImportService) {
+        FormationService formationService,
+        FormationImportService formationImportService,
+        ImageStorageService imageStorageService) {
+
         this.formationService = formationService;
         this.formationImportService = formationImportService;
+        this.imageStorageService = imageStorageService;
     }
 
     // Ajouter une formation
@@ -98,5 +106,23 @@ public class FormationController {
     public List<Formation> importJSON(
             @RequestParam("file") MultipartFile file) throws IOException {
         return formationImportService.importJSON(file);
+    }
+
+    // Uploader une image pour une formation
+    @PostMapping(
+            value = "/{id}/image",
+            consumes = MediaType.MULTIPART_FORM_DATA_VALUE
+    )
+    public Formation uploadFormationImage(
+            @PathVariable Long id,
+            @RequestParam("file") MultipartFile file) throws IOException {
+
+        Formation formation = formationService.getFormationById(id);
+
+        String imageUrl = imageStorageService.store(file);
+
+        formation.setImageUrl(imageUrl);
+
+        return formationService.updateFormation(id, formation);
     }
 }

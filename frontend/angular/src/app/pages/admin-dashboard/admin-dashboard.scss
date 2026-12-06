@@ -298,3 +298,42 @@
     box-shadow: none;
   }
 }
+.logout-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 40px;
+  min-width: 115px;
+  box-sizing: border-box;
+
+  padding: 0 16px;
+  margin: 0;
+
+  border: 1px solid #8d9bab;
+  border-radius: 9px;
+
+  color: #f6eee4;
+  background: transparent;
+
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+
+  &:hover {
+    background: #f6eee4;
+    color: #1e2a38;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(59, 74, 92, 0.2);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+}

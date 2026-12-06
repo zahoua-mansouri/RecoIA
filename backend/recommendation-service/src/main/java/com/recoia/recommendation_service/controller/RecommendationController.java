@@ -1,3 +1,4 @@
+
 package com.recoia.recommendation_service.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,17 +11,21 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.recoia.recommendation_service.dto.RecommendationRequest;
 import com.recoia.recommendation_service.dto.RecommendationResponse;
-import com.recoia.recommendation_service.service.RecommendationHistoryRepository;
+import com.recoia.recommendation_service.repository.RecommendationHistoryRepository;
+import com.recoia.recommendation_service.service.RecommendationService;
 
 @RestController
 @RequestMapping("/api/recommendations")
 public class RecommendationController {
 
-    private final RecommendationHistoryRepository recommendationService;
+    private final RecommendationService recommendationService;
+    private final RecommendationHistoryRepository recommendationHistoryRepository;
 
     public RecommendationController(
-            RecommendationHistoryRepository recommendationService) {
+            RecommendationService recommendationService,
+            RecommendationHistoryRepository recommendationHistoryRepository) {
         this.recommendationService = recommendationService;
+        this.recommendationHistoryRepository = recommendationHistoryRepository;
     }
 
     @GetMapping("/test")

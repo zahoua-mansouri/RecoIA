@@ -45,8 +45,8 @@
         <div class="formation-image-container">
           @if (f.imageUrl) {
             <img
-              [src]="f.imageUrl"
-              [alt]="f.title"
+              [src]="'http://localhost:8082' + formation.imageUrl"
+              [alt]="formation.title"
               class="formation-image"
             />
           } @else {

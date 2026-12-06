@@ -12,6 +12,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import org.springframework.web.bind.annotation.GetMapping;
+
+import com.recoia.interaction_service.dto.MostConsultedFormationDTO;
+
 import com.recoia.interaction_service.entity.Interaction;
 import com.recoia.interaction_service.service.InteractionService;
 
@@ -66,4 +70,11 @@ public class InteractionController {
     public void deleteInteraction(@PathVariable Long id) {
         interactionService.deleteInteraction(id);
     }
+
+    // Les 5 formations les plus consultées
+    @GetMapping("/most-consulted")
+    public List<MostConsultedFormationDTO> getTop5MostConsultedFormations() {
+        return interactionService.getTop5MostConsultedFormations();
+    }
+
 }

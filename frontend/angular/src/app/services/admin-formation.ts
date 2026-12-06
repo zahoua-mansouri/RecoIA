@@ -50,4 +50,15 @@ export class AdminFormationService {
       formData
     );
   }
+
+  // Importer une image pour une formation
+  uploadImage(id: number, file: File): Observable<Formation> {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    return this.http.post<Formation>(
+      `${this.apiUrl}/${id}/image`,
+      formData
+    );
+  }
 }
